@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday 2026 deal finder</title>
+<meta name="description" content="38 real Black Friday 2026 deals, checked against named sources on 27 November 2026, with an honest verdict on each one.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="deals.js"></script>
+<script type="module" src="render.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">Black Friday &middot; 27&ndash;30 November 2026</p>
+  <h1>DealBeacon</h1>
+  <p class="tagline">38 real deals, checked by hand, with an honest verdict on each one.
+  No invented prices, no stale cuts, no affiliate tricks.</p>
+</header>
+
+<main>
+  <section id="list-view">
+    <form class="controls" onsubmit="return false">
+      <label class="search-label">Search
+        <input id="search" type="search" placeholder="Try &ldquo;AirPods&rdquo;, &ldquo;TV&rdquo;, &ldquo;robot&rdquo;&hellip;" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="filter-category"></select>
+      </label>
+      <label>Store
+        <select id="filter-store"></select>
+      </label>
+      <label>Min. discount
+        <select id="filter-discount">
+          <option value="0">Any</option>
+          <option value="20">20% or more</option>
+          <option value="30">30% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="biggest">Biggest % off</option>
+          <option value="savings">Biggest saving ($)</option>
+          <option value="new-low">New lows first</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+        </select>
+      </label>
+      <button id="reset" type="button">Clear filters</button>
+    </form>
+
+    <p class="stats">
+      <span id="stat-count">38 deals</span>
+      <span id="stat-best">Best cut</span>
+      <span id="stat-lows">New lows</span>
+      <span id="stat-total">Total savings</span>
+    </p>
+
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="detail-view" hidden>
+    <div id="detail"></div>
+  </section>
+</main>
+
+<footer>
+  <h2>How this board works</h2>
+  <p>Every deal on this page was checked on <strong>27 November 2026</strong> against a
+  named deals source (9to5Mac, TechSpot, CNN Underscored, svrdeals' Walmart list,
+  9to5Toys, DealNews). Each deal shows the store, the sale price, the usual price,
+  the discount, the time it was checked, and the source that reported it.</p>
+  <p>Each deal also carries a verdict: <strong>New low</strong> means the lowest price the
+  source has ever tracked; <strong>Strong price</strong> means a deep cut on a good product;
+  <strong>Routine cut</strong> means a real discount, but small or seen often before.
+  Two deals on this board are routine on purpose — a finder that calls everything
+  a bargain is lying to you.</p>
+  <p>Store links go to the store's own search for the product, never to an invented
+  product page. Prices change and stock runs out — check the price again at the
+  store before you buy. This site loads nothing from the network and tracks nothing.</p>
+  <p class="fine">DealBeacon is an independent deal finder. It is not affiliated with
+  Amazon, Walmart, Best Buy, or any store or brand named here.</p>
+</footer>
+</body>
+</html>
