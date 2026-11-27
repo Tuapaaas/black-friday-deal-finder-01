@@ -1,0 +1,215 @@
+/* DealBeacon — original design. Deep navy + amber, no framework, no web fonts. */
+:root {
+  --navy: #101c33;
+  --navy-2: #1a2c4d;
+  --amber: #f5a623;
+  --amber-soft: #ffe3a8;
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --ink: #16213a;
+  --muted: #5b6472;
+  --line: #d9d4c7;
+  --green: #1e7d4f;
+  --green-soft: #dff3e6;
+  --blue: #1d5fb8;
+  --blue-soft: #dcebfb;
+  --grey-soft: #eceae4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+.masthead {
+  background: var(--navy);
+  color: #fff;
+  padding: 2.2rem 1.2rem 1.8rem;
+  text-align: center;
+  border-bottom: 5px solid var(--amber);
+}
+.masthead .kicker {
+  margin: 0 0 .3rem;
+  color: var(--amber);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .8rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.masthead h1 {
+  margin: 0;
+  font-size: 3rem;
+  letter-spacing: .02em;
+}
+.masthead .tagline {
+  margin: .6rem auto 0;
+  max-width: 34rem;
+  color: #c9d2e4;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.2rem 2rem; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.controls input, .controls select {
+  font: inherit;
+  font-size: .95rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.controls .search-label { flex: 1 1 14rem; }
+.controls button {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .9rem;
+  padding: .5rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--grey-soft);
+  cursor: pointer;
+}
+.controls button:hover { background: var(--amber-soft); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  margin: 1rem 0 .2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.stats span { white-space: nowrap; }
+.stats span:first-child { font-weight: 700; color: var(--ink); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.verdict {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+}
+.verdict-new-low { background: var(--green-soft); color: var(--green); }
+.verdict-strong { background: var(--blue-soft); color: var(--blue); }
+.verdict-routine { background: var(--grey-soft); color: var(--muted); }
+.pct {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 800;
+  color: #b3261e;
+  font-size: 1.05rem;
+}
+.card-title { margin: .6rem 0 .1rem; font-size: 1.15rem; line-height: 1.3; }
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card-meta {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.card-price { margin: .55rem 0 0; font-size: 1.35rem; font-weight: 700; }
+.card-price s { font-size: 1rem; font-weight: 400; color: var(--muted); margin-left: .3rem; }
+.card-save { margin: .1rem 0 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .9rem; color: var(--green); font-weight: 600; }
+.card-evidence { margin: .6rem 0 .8rem; font-size: .95rem; flex: 1; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.btn {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .88rem;
+  font-weight: 600;
+  padding: .45rem .8rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--grey-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+.btn:hover { background: var(--amber-soft); }
+.btn-store { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-store:hover { background: var(--navy-2); }
+
+.empty { grid-column: 1 / -1; font-size: 1.05rem; }
+
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin-top: 1rem;
+}
+.detail .crumb a { color: var(--blue); text-decoration: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.detail h2 { margin: .5rem 0 .1rem; font-size: 1.7rem; }
+.detail-meta { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+.detail-price { font-size: 1.8rem; font-weight: 700; margin: .8rem 0 0; }
+.detail-price s { font-size: 1.1rem; font-weight: 400; color: var(--muted); }
+.detail-save { color: var(--green); font-weight: 600; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.detail h3 { margin: 1.2rem 0 .3rem; font-size: 1.1rem; }
+.detail p { margin: .3rem 0 .7rem; }
+.compare { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .4rem; }
+.compare a { color: var(--blue); }
+
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.2rem 2.5rem;
+  font-size: .95rem;
+}
+footer h2 { font-size: 1.2rem; border-top: 2px solid var(--amber); padding-top: 1rem; }
+footer .fine { color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .masthead h1 { font-size: 2.2rem; }
+  .masthead { padding: 1.6rem 1rem 1.3rem; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .controls .search-label { flex: none; }
+  .grid { grid-template-columns: 1fr; }
+  .detail { padding: 1rem; }
+  .detail h2 { font-size: 1.35rem; }
+}
